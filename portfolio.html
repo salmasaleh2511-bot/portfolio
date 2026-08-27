@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1024">
+  <title>Graduation Project Portfolio</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      width: 1024px; 
+      margin: auto;  
+      text-align: justify; 
+    }
+    header {
+     
+      background: url("https://iili.io/KxxC8Be.md.png") no-repeat center center/cover;
+      color: #fff;
+      padding: 40px 30px;
+      text-align: left; 
+      position: relative;
+    }
+   
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4); 
+      z-index: 0;
+    }
+    header h1, 
+    header h2 {
+      position: relative;
+      z-index: 1; 
+      margin: 5px 0;
+    }
+    header h1 {
+      font-size: 42px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+    header h2 {
+      font-size: 20px;
+      font-weight: normal;
+      color: #f1f1f1;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      background: #1a9818;
+      padding: 10px;
+      
+      flex-wrap: nowrap;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    section {
+      padding: 40px 20px;
+      max-width: 1000px;
+      margin: auto;
+      text-align: justify; 
+    }
+    h2 {
+      color: #1a9848;
+      margin-bottom: 15px;
+      text-align: left; 
+    }
+    
+    footer {
+      background: #333;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+    }
+    /* Print settings */
+    @media print {
+      nav, footer {
+        display: none;
+      }
+      img {
+        display: block !important;
+        max-width: 100% !important;
+      }
+    }
+  h2 {
+    margin-bottom: 20px;
+  }
+  
+  </style>
+</head>
+<body>
+  <!-- Home Section -->
+  <header>
+    <h1>Plant Diseases Detection </h1>
+    <h2>Salma Quoresh</h2>
+    <h2>Telecom Engineer | Applied Technology</h2>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#intro">Introduction</a>
+    <a href="#objectives">Objectives</a>
+    <a href="#methodology">Deep Learning Model</a>
+    <a href="#Automated System">Automated System</a>
+    <a href="#Mobile Application">Mobile Application</a>
+    <a href="#Robot control">Robot control</a>
+    <a href="#conclusion">Conclusion</a>
+    <a href="#team">Team</a>
+  </nav>
+
+  <!-- Intro -->
+  <section id="intro">
+    <h2>Introduction</h2>
+    <p>Crops and plants face a lot of issues around the world, not just in Egypt. One of the main causes is poor water system, and the first place these problems show up is usually on the leaves. Different solutions were created to detect these issues early, so farmers can act fast without having to use strong chemicals or harmful pesticides that could affect human health.</p>
+    <p>In the past, traditional methods for detecting crop problems mainly relied on manual inspection and laboratory testing. Farmers or agricultural specialists used to examine plant leaves visually for any signs of stress, disease, or nutrient deficiency, such as yellowing, spots, or wilting. Although based on experience, this method was time-consuming and often imprecise, especially in the early stages of a disease. Additionally, lab testing of leaf or soil samples was occasionally used to confirm diagnoses. However, this approach was expensive, slow, and not suitable for large fields or rapid decision-making.</p>
+    <p>Recently, Artificial Intelligence (AI) has emerged as a powerful tool in modern agriculture, offering innovative solutions to address these challenges. Using Deep Learning (DL) algorithms, AI enables the automatic detection and classification of plant diseases from digital images with high accuracy and efficiency. These techniques are learned from large datasets of plant images, allowing models to recognize patterns and anomalies that indicate various disease conditions.</p>
+    <p>In my porject, the integration of AI with Internet of Things (IoT) devices such as drones, agricultural robots, and cloud-based systems is introduced to revolutionize how plant health is monitored and managed. Drones can capture high-resolution images of fields, which are then analyzed in real-time or in the cloud using trained AI models. When a potential disease is detected, the result is immediately sent to the mobile application for user review. The user can then manually control the ground robot via the application to capture additional images from different angles, enhancing the accuracy of the diagnosis.</p>
+  </section>
+
+  <!-- Objectives -->
+  <section id="objectives">
+    <h2>Objectives</h2>
+    <ul>
+      <li>Develop an AI-based model capable of detecting and classifying plant leaf diseases with high accuracy.</li>
+      <li>Integrate IoT devices such as drones and ground robots to capture real-time images of crops.</li>
+      <li>Images captured by drones and robots are uploaded to the cloud for AI-based analysis.</li>
+      <li>The results are automatically sent to the mobile application as notifications, including both predictions and images.</li>
+      <li>Farmers can remotely control the robot from the mobile application for real-time inspection.</li>
+      <li>This system helps in reducing pesticide usage, improving crop health monitoring, and supporting sustainable agriculture.</li>
+  </ul>
+  
+<figure style="text-align: center; margin-top: 20px;">
+  <img src="https://i.postimg.cc/pVQwbMDS/image.png" 
+       alt="System Architecture Diagram" 
+       style="max-width: 80%; height: auto; border-radius: 12px; box-shadow: 0 0 10px rgba(0,0,0,0.2);">
+  <figcaption style="margin-top: 10px; font-style: italic; color: #555; font-size: 16px;">
+    System Architecture Diagram
+  </figcaption>
+</figure>
+
+  </section>
+
+ <!-- Methodology -->
+<section id="methodology">
+  <h2>Deep Learning Model</h2>
+
+  <!-- Step 1 -->
+  <h3>1. Dataset overview & Preprocessing</h3>
+  <p>The dataset consists of high-resolution images of mango leaves, collected for the purpose of analyzing and classifying their condition. The data includes both healthy and potentially diseased leaves, captured in various lighting conditions and backgrounds to enhance model robustness.</p>
+  <figure style="text-align: center; margin-top: 20px;">
+  <div style="display: flex; justify-content: center; gap: 20px;">
+    <img src="https://iili.io/KxzwrOJ.png" alt="Step 1" style="max-width: 30%; height: auto; border-radius: 8px; box-shadow: 0 0 8px rgba(0,0,0,0.2);">
+    <img src="https://iili.io/KxzO4Gp.png" alt="Step 2" style="max-width: 30%; height: auto; border-radius: 8px; box-shadow: 0 0 8px rgba(0,0,0,0.2);">
+    <img src="https://iili.io/KxzkELx.png" alt="Step 3" style="max-width: 30%; height: auto; border-radius: 8px; box-shadow: 0 0 8px rgba(0,0,0,0.2);">
+  </div>
+  <figcaption style="margin-top: 10px; font-style: italic; color: #555; font-size: 16px;">
+    Some images from the dataset
+  </figcaption>
+</figure>
+<p>The dataset has been structured into several well-defined categories, each corresponding to a particular condition of mango leaves. These categories are used as labels during the training process of the classification model.</p>
+<p>This categorization ensures that the model can effectively distinguish between healthy and diseased leaves, as well as among different types of leaf diseases. Each class is represented by a substantial number of images to support balanced learning and accurate classification.</p>
+<!--  Classification Categories -->
+<figure style="text-align: center; margin-top: 20px;">
+  <img src="https://i.postimg.cc/RFhWrLYs/image.png" 
+       alt="Classification Categories" 
+       style="max-width: 80%; height: auto; border-radius: 12px; box-shadow: 0 0 10px rgba(0,0,0,0.2);">
+  <figcaption style="margin-top: 10px; font-style: italic; color: #555; font-size: 16px;">
+    Classification Categories
+  </figcaption>
+</figure>
+<p>The data was split into three sets: Training (to teach the model), Validation (to tune and evaluate during training), and Testing (to assess final performance on unseen data).</p>
+<!--  Percentage of Data Splitting -->
+<figure style="text-align: center; margin-top: 20px;">
+  <img src="https://i.postimg.cc/X7byqdBJ/image.png" 
+       alt="Percentage of Data Splitting" 
+       style="max-width: 80%; height: auto; border-radius: 12px; box-shadow: 0 0 10px rgba(0,0,0,0.2);">
+  <figcaption style="margin-top: 10px; font-style: italic; color: #555; font-size: 16px;">
+    Percentage of Data Splitting
+  </figcaption>
+</figure>
+
+  <!-- Step 2 -->
+  <h3>2. Deep Learning Model Building</h3>
+  <p>TensorFlow is used as the core deep learning framework, with Keras serving as a high-level API that simplifies the construction of Convolutional Neural Networks (CNNs). TensorFlow provides the computational engine, while Keras allows models to be built and trained with a clear and modular structure.</p>
+  <p>The CNN model is constructed by stacking multiple convolutional and pooling layers that progressively extract deeper and more complex features from the input images. The first convolutional layer with 32 filters captures basic patterns such as edges and simple textures, followed by max-pooling that reduces the spatial dimensions. Deeper convolutional layers with 64 and 128 filters then extract more abstract features, making the representation richer at each stage. After the final pooling layer, the feature maps are flattened into a one-dimensional vector of 32,768 elements, which is then passed into a dense layer with 256 neurons to learn high-level combinations of these features. A dropout layer is applied to prevent overfitting, and the final dense layer performs the classification.</p>
+   <!-- Model Summary Table -->
+  <h3 style="margin-top:30px;">Model Summary</h3>
+  <table style="width:100%; border-collapse:collapse; margin:20px 0; background:#fff; box-shadow:0 2px 5px rgba(0,0,0,0.1);">
+    <tr style="background:#1cb01a; color:#000000;">
+      <th style="padding:10px; border:1px solid #ddd;">Layer (type)</th>
+      <th style="padding:10px; border:1px solid #ddd;">Output Shape</th>
+      <th style="padding:10px; border:1px solid #ddd;">Param #</th>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #ddd;">conv2d_3 (Conv2D)</td>
+      <td style="padding:10px; border:1px solid #ddd;">(None, 128, 128, 32)</td>
+      <td style="padding:10px; border:1px solid #ddd;">896</td>
+    </tr>
+    <tr style="background:#f9f9f9;">
+      <td style="padding:10px; border:1px solid #ddd;">max_pooling2d_3 (MaxPooling2D)</td>
+      <td style="padding:10px; border:1px solid #ddd;">(None, 64, 64, 32)</td>
+      <td style="padding:10px; border:1px solid #ddd;">0</td>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #ddd;">conv2d_4 (Conv2D)</td>
+      <td style="padding:10px; border:1px solid #ddd;">(None, 64, 64, 64)</td>
+      <td style="padding:10px; border:1px solid #ddd;">18,496</td>
+    </tr>
+    <tr style="background:#f9f9f9;">
+      <td style="padding:10px; border:1px solid #ddd;">max_pooling2d_4 (MaxPooling2D)</td>
+      <td style="padding:10px; border:1px solid #ddd;">(None, 32, 32, 64)</td>
+      <td style="padding:10px; border:1px solid #ddd;">0</td>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #ddd;">conv2d_5 (Conv2D)</td>
+      <td style="padding:10px; border:1px solid #ddd;">(None, 32, 32, 128)</td>
+      <td style="padding:10px; border:1px solid #ddd;">73,856</td>
+    </tr>
+    <tr style="background:#f9f9f9;">
+      <td style="padding:10px; border:1px solid #ddd;">max_pooling2d_5 (MaxPooling2D)</td>
+      <td style="padding:10px; border:1px solid #ddd;">(None, 16, 16, 128)</td>
+      <td style="padding:10px; border:1px solid #ddd;">0</td>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #ddd;">flatten_1 (Flatten)</td>
+      <td style="padding:10px; border:1px solid #ddd;">(None, 32768)</td>
+      <td style="padding:10px; border:1px solid #ddd;">0</td>
+    </tr>
+    <tr style="background:#f9f9f9;">
+      <td style="padding:10px; border:1px solid #ddd;">dense_2 (Dense)</td>
+      <td style="padding:10px; border:1px solid #ddd;">(None, 256)</td>
+      <td style="padding:10px; border:1px solid #ddd;">8,388,864</td>
+    </tr>
+    <tr>
+      <td style="padding:10px; border:1px solid #ddd;">dropout_1 (Dropout)</td>
+      <td style="padding:10px; border:1px solid #ddd;">(None, 256)</td>
+      <td style="padding:10px; border:1px solid #ddd;">0</td>
+    </tr>
+  </table>
+
+  <div style="background:#eee; padding:15px; margin-top:10px; border:1px solid #ccc;">
+    <p><b>Total params:</b> 8,483,397 (32.36 MB)</p>
+    <p><b>Trainable params:</b> 8,483,397 (32.36 MB)</p>
+    <p><b>Non-trainable params:</b> 0 (0.00 Byte)</p>
+  </div>
+  <!-- Step 3 -->
+  <h3>3. Model Training</h3>
+  <p>The training phase is where the model learns from the training data by adjusting its weights to minimize the loss. The goal is for the model to capture meaningful patterns in the data so it can make accurate predictions on new, unseen samples. This is done through forward propagation (predicting outputs) and backpropagation (updating weights based on errors) over multiple epochs.</p>
+  <p>Training Accuracy measures how well the model’s predictions match the true labels. It is the ratio of correctly predicted samples to the total number of samples. High accuracy indicates that the model is effectively learning patterns from the data and making correct predictions, while low accuracy suggests underfitting or that the model hasn’t learned the data well.</p>
+  <!--  Training Accuracy -->
+<figure style="text-align: center; margin-top: 20px;">
+  <img src="https://i.postimg.cc/020Zy8QT/image.png" 
+       alt="Training Accuracy" 
+       style="max-width: 80%; height: auto; border-radius: 12px; box-shadow: 0 0 10px rgba(0,0,0,0.2);">
+  <figcaption style="margin-top: 10px; font-style: italic; color: #555; font-size: 16px;">
+    Training Accuracy
+  </figcaption>
+</figure>
+<p>Training loss is a measure of the model’s error on the training data. It quantifies how far the model’s predictions are from the true labels during training. A decreasing training loss over epochs indicates that the model is learning and improving its predictions, while a high or stagnant loss may suggest underfitting or that the learning rate or model architecture needs adjustment.</p>
+<!--  Training Accuracy -->
+<figure style="text-align: center; margin-top: 20px;">
+  <img src="https://i.postimg.cc/0N41XG10/F7811-EA8-98-A4-4934-B13-F-EC2263-E0-A0-BC.png" 
+       alt="Training Loss" 
+       style="max-width: 80%; height: auto; border-radius: 12px; box-shadow: 0 0 10px rgba(0,0,0,0.2);">
+  <figcaption style="margin-top: 10px; font-style: italic; color: #555; font-size: 16px;">
+    Training Loss
+  </figcaption>
+</figure>
+
+  <!-- Step 4 -->
+  <h3>4. Model Testing </h3>
+  <p>Testing on the test set: The model is first evaluated on a reserved test set from the original dataset that it hasn’t seen during training. This helps measure how well the model generalizes to data similar to what it was trained on.</p>
+  <figure style="text-align: center; margin-top: 20px;">
+  <img src="https://i.postimg.cc/Jn3KHmxH/image.png" 
+       alt="Testing Accuracy" 
+       style="max-width: 80%; height: auto; border-radius: 12px; box-shadow: 0 0 10px rgba(0,0,0,0.2);">
+  <figcaption style="margin-top: 10px; font-style: italic; color: #555; font-size: 16px;">
+    Testing Accuracy
+  </figcaption>
+</figure>
+  <!-- Step 5 -->
+  <h3>5. Model Evaluation using Classification Report and Confusion Matrix</h3>
+  <p>To evaluate the performance of the CNN model after testing, both a classification report and a confusion matrix were generated. The classification report provides detailed metrics such as precision, recall, f1-score, and accuracy for each class, which helps in understanding how well the model distinguishes between different categories. The confusion matrix, on the other hand, offers a clear visualization of the correct and incorrect predictions made by the model. It highlights where the model performs well and where misclassifications occur, giving deeper insights into the strengths and weaknesses of the classifier. Together, these tools present a comprehensive evaluation of the model’s predictive capabilities.</p>
+  <!-- Confusion Matrix + Classification Report -->
+<div class="container">
+  
+  <!-- Box 1: Classification Report (Left) -->
+  <div class="box">
+    <div class="table-wrapper">
+      <table>
+        <tr>
+          <th>Class</th>
+          <th>Precision</th>
+          <th>Recall</th>
+          <th>F1-score</th>
+          <th>Support</th>
+        </tr>
+        <tr>
+          <td>Anthracnose Fungal Leaf Disease Mango</td>
+          <td>0.94</td>
+          <td>0.92</td>
+          <td>0.93</td>
+          <td>95</td>
+        </tr>
+        <tr>
+          <td>Bacterial Canker</td>
+          <td>0.93</td>
+          <td>0.96</td>
+          <td>0.94</td>
+          <td>95</td>
+        </tr>
+        <tr>
+          <td>Die Back</td>
+          <td>0.97</td>
+          <td>0.94</td>
+          <td>0.95</td>
+          <td>95</td>
+        </tr>
+        <tr>
+          <td>Healthy_Leaf_Mango</td>
+          <td>0.91</td>
+          <td>0.96</td>
+          <td>0.93</td>
+          <td>95</td>
+        </tr>
+        <tr>
+          <td>Rust_Leaf_Disease_Mango</td>
+          <td>0.99</td>
+          <td>0.96</td>
+          <td>0.97</td>
+          <td>95</td>
+        </tr>
+      </table>
+
+      <!-- Second small table -->
+      <table class="summary-table">
+        <tr>
+          <td>Accuracy</td>
+          <td colspan="3">0.95</td>
+          <td>475</td>
+        </tr>
+        <tr>
+          <td>Macro avg</td>
+          <td>0.95</td>
+          <td>0.95</td>
+          <td>0.95</td>
+          <td>475</td>
+        </tr>
+        <tr>
+          <td>Weighted avg</td>
+          <td>0.95</td>
+          <td>0.95</td>
+          <td>0.95</td>
+          <td>475</td>
+        </tr>
+      </table>
+    </div>
+    <div class="caption">Classification Report</div>
+  </div>
+  
+  <!-- Box 2: Confusion Matrix (Right) -->
+  <div class="box matrix-box">
+    <img src="https://i.postimg.cc/9MrpQTS0/image.png" alt="Confusion Matrix">
+    <div class="caption">Confusion Matrix</div>
+  </div>
+  
+</div>
+
+<!-- CSS -->
+<style>
+  .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch; 
+    margin-top: 20px;
+    gap: 20px;
+  }
+  .box {
+    text-align: center;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .table-wrapper {
+    flex: 1; 
+  }
+  img {
+    width: 100%;
+    height: 100%; 
+    object-fit: contain;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+  table, th, td {
+    border: 1px solid #aaa;
+  }
+  th {
+    background: #f2f2f2;
+  }
+  td, th {
+    padding: 6px;
+    text-align: center;
+  }
+  .summary-table {
+    margin-top: 15px;
+  }
+  .caption {
+    margin-top: 8px;
+    font-style: italic;
+    color: #444;
+  }
+</style>
+
+<!-- Step 6 -->
+ <h3>6. Prediction</h3>
+ <p>After training and testing, the CNN model was also applied to real-world images that were not part of the dataset. Before prediction, each input image is preprocessed to match the format of the training images. This involves resizing the image to the same dimensions used during training, converting it into a numerical array, and normalizing the pixel values so that they fall within the same range as the training data. Once the image is properly adjusted, it is passed into the trained model, which generates a predicted class label along with the associated probability. This process demonstrates the model’s ability to generalize and classify unseen images in practical scenarios.</p>
+ <div class="results">
+  <div class="layout">
+    <div class="left-col">
+      <div class="img-box">
+        <img src="https://i.postimg.cc/BQsmx8PY/image.png" alt="Prediction 1">
+      </div>
+      <div class="img-box">
+        <img src="https://i.postimg.cc/jSfCtjZT/image.png" alt="Prediction 3">
+      </div>
+    </div>
+    <div class="right-col">
+      <div class="img-box">
+        <img src="https://i.postimg.cc/CKZ7Fk91/image.png" alt="Prediction 2">
+      </div>
+    </div>
+  </div>
+  <!-- Caption -->
+  <div class="caption">Some Prediction Results</div>
+</div>
+<style>
+  .results {
+    text-align: center;
+    margin-top: 30px;
+  }
+  .layout {
+    display: flex;
+    justify-content: center;
+    align-items: stretch; 
+    gap: 20px;
+  }
+  .left-col, .right-col {
+    flex: 1; 
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .right-col {
+    justify-content: center; 
+  }
+  .img-box {
+    flex: 1; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; 
+    border: 1px solid #ccc;
+    border-radius: 8px;
+  }
+  .caption {
+    margin-top: 15px;
+    font-size: 16px;
+    font-style: italic;
+    color: #333;
+  }
+</style>
+
+  <!-- Step 7 -->
+  <h3>7. Model Deployment</h3>
+  <p>Finally, the model was deployed into a cloud-based system integrated with mobile applications and IoT devices. 
+     This allowed real-time disease detection, sending notifications to farmers with results, and enabling remote robot control.</p>
+</section>
+
+
+  <!-- Automated System  -->
+  <section id="Automated System">
+    <h2>The Automated System Using Google Cloud</h2>
+    <p>The system automatically captures plant images, uploads them to Google Cloud Storage , triggers backend deep learning models for disease detection, saves results in Firebase Firestore, and sends real-time push notifications to a mobile application.</p>
+    <p>The detection process begins with automatically capturing high-resolution images of mango leaves using drones and ground robots. These images are transmitted via Wi-Fi to a specific folder within a Google Cloud Storage bucket, where each image is assigned a unique identifier for organized storage. This ensures that all incoming data is well-structured and accessible for further analysis.</p>
+    <div class="image-section">
+  <img src="https://i.postimg.cc/2657gLhk/image.png" alt="Stored Image">
+  <div class="caption">The images are stored in a bucket inside Cloud Storage</div>
+</div>
+
+<style>
+  .image-section {
+    text-align: center;
+    margin-top: 20px;
+  }
+  .image-section img {
+    width: 100%;      
+    height: auto;     
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    display: block;
+  }
+  .caption {
+    margin-top: 10px;
+    font-size: 16px;
+    font-style: italic;
+    color: #444;
+  }
+</style>
+
+    <p>Once an image is uploaded, a Google Cloud Function is automatically triggered by a storage event. This function initiates the analysis pipeline by loading a pre-trained deep learning model and passing the image through it for disease classification, ensuring that predictions are generated in real time without manual intervention.</p>
+    <p>Before classification, the uploaded image is preprocessed, resized and formatted to meet the model’s input requirements. The deep learning model, typically developed using TensorFlow, then analyzes the image to determine whether a disease is present and identifies the specific type if applicable. This automated approach allows for rapid, scalable, and accurate analysis without manual intervention, leveraging Google Cloud’s infrastructure to handle computations efficiently in real time.</p>
+    <p>Once the prediction is complete, the results are stored in Firebase Firestore along with essential metadata such as the image ID, timestamp, and detected label. This structured storage not only allows long-term tracking of plant health but also provides instant accessibility for other system components, including the mobile application.</p>
+    <div class="image-section">
+  <img src="https://i.postimg.cc/C5SB9WWj/image.png" alt="Stored Image">
+  <div class="caption">Storage in Firestore</div>
+</div>
+
+<style>
+  .image-section {
+    text-align: center;
+    margin-top: 20px;
+  }
+  .image-section img {
+    width: 100%;      
+    height: auto;     
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    display: block;
+  }
+  .caption {
+    margin-top: 10px;
+    font-size: 16px;
+    font-style: italic;
+    color: #444;
+  }
+</style>
+    <P>Once a prediction is made, the result along with metadata such as image ID, timestamp and detected label is stored in Firebase Firestore, enabling long-term tracking and real-time data access. Users are instantly notified through Firebase Cloud Messaging (FCM), which delivers push notifications to the mobile application. These notifications may contain summaries of the plant’s health condition or specific details regarding the diagnosed disease, helping users respond promptly.</P>
+    <figure style="text-align: center; margin: 20px 0;">
+ 
+  <img src="https://i.postimg.cc/pVCppcw6/image.png" 
+       alt="Receiving Notification"
+       style="width: 300px; height: auto; display: inline-block;">
+
+ 
+  <figcaption style="margin-top: 8px; font-size: 15px; color: #444;">
+    Receiving Notification
+  </figcaption>
+</figure>
+
+  </section>
+
+  <!--Mobile Application-->
+  <section id="Mobile Application">
+    <h2>Mobile Application</h2>
+    <p>The Flutter framework is used to design the mobile application, offering the ability to create attractive and smooth user interfaces that run seamlessly on both Android and iOS platforms using a single codebase. It speeds up the development process and ensures a consistent user experience, while also allowing straightforward integration with Firebase services for real-time data handling and push notifications.</p>
+    <div style="display: flex; justify-content: space-between; gap: 20px; margin: 20px 0;">
+
+  <!-- Login and Sign-Up Page -->
+  <div style="flex: 1; text-align: center;">
+    <p style="font-size: 16px; color: #333; line-height: 1.6; margin-bottom: 10px; text-align: left;">
+      • <b>Login and Sign-Up Page:</b> The application starts with secure and user-friendly 
+      login and sign-up pages, allowing new users to create accounts and existing users 
+      to access their profiles while ensuring data privacy.
+    </p>
+    <img src="https://i.postimg.cc/Y9mZTP1q/image.png" 
+         alt="Login and Sign-Up Page" 
+         style="max-width: 250px; height: auto; border-radius: 8px;">
+  </div>
+
+  <!-- Home Page -->
+  <div style="flex: 1; text-align: center;">
+    <p style="font-size: 16px; color: #333; line-height: 1.6; margin-bottom: 10px; text-align: left;">
+      • <b>Home Page:</b> It serves as the main navigation hub with a clean and intuitive 
+      interface, giving users easy access to all application features through clearly 
+      labeled icons.
+    </p>
+    <img src="https://i.postimg.cc/Gh1tgwkt/image.png" 
+         alt="Home Page" 
+         style="max-width: 250px; height: auto; border-radius: 8px;">
+  </div>
+
+</div>
+
+<div style="display: flex; justify-content: space-between; gap: 20px; margin: 20px 0;">
+
+  <!-- Receiving Notifications -->
+  <div style="flex: 1; text-align: center;">
+    <p style="font-size: 16px; color: #333; line-height: 1.6; margin-bottom: 10px; text-align: left;">
+      • <b>Receiving Notifications:</b> Push notifications keep users informed with real-time alerts 
+      about updates, the prediction results, and reminders, even when the application is inactive, 
+      it can enhance engagement without disruption.
+    </p>
+    <img src="https://i.postimg.cc/pVCppcw6/image.png" 
+         alt="Receiving Notifications" 
+         style="max-width: 250px; height: auto; border-radius: 8px;">
+  </div>
+
+  <!-- Robot Control Screen -->
+  <div style="flex: 1; text-align: center;">
+    <p style="font-size: 16px; color: #333; line-height: 1.6; margin-bottom: 10px; text-align: left;">
+      • <b>Robot Control Screen:</b> Users can remotely control the agricultural robot to navigate 
+      the farmland, capture plant images on demand, and automatically upload them to the cloud for 
+      further analysis.
+    </p>
+    <img src="https://i.postimg.cc/SxCrFpPP/image.png" 
+         alt="Robot Control Screen" 
+         style="max-width: 250px; height: auto; border-radius: 8px;">
+  </div>
+
+</div>
+
+<div style="text-align: center; margin: 20px 0;">
+
+  
+  <p style="font-size: 16px; color: #333; line-height: 1.6; margin-bottom: 15px;">
+    • <b>Results Screen:</b> It displays prediction details such as image name, result, confidence score.
+  </p>
+
+ 
+  <div style="display: flex; justify-content: center; gap: 15px;">
+    <img src="https://i.postimg.cc/JhXS2g37/image.png" 
+         alt="Results Screen 1" 
+         style="max-width: 220px; height: auto; border-radius: 8px;">
+    <img src="https://i.postimg.cc/dVbxrBbb/image.png" 
+         alt="Results Screen 2" 
+         style="max-width: 220px; height: auto; border-radius: 8px;">
+  </div>
+
+</div>
+  </section>
+
+  <!--Robot control-->
+  <section id="Robot control">
+    <h2>Robot Control</h2>
+    <h3>1. Using VNC for Remote Robot Control</h3>
+    <p>After setting up image capturing and cloud storage, the next step is to enable remote robot control. The Raspberry Pi not only handles image acquisition but also serves as the central controller for the robot. Virtual Network Computing (VNC) provides an effective solution for remote access.</p>
+    <p>By installing a VNC server on the Raspberry Pi, it becomes possible to connect through a VNC viewer app on a mobile device. This creates a real-time remote session of the Raspberry Pi desktop, allowing users to send commands via the graphical interface or terminal. Basic movement instructions such as forward, backward, left, and right can be executed remotely, with the robot responding instantly. VNC ensures full desktop access, making it ideal for advanced operations or troubleshooting.</p>
+    
+    <h3>2. Sending Robot Movement Commands via HTTP and Python</h3>
+    <p>In addition to VNC, an HTTP-based command interface can be implemented to simplify mobile control. A lightweight HTTP server runs on the Raspberry Pi, listening on a specific port (e.g., port 5000) for movement commands. Devices on the network can send requests such as: <b>http://<raspberry_pi_ip>:5000/move?direction=forward</b></p>
+    <p>The Python script on the Raspberry Pi interprets these HTTP requests and controls the GPIO pins connected to the robot’s motors. This allows precise movement: moving forward, backward, or turning by activating motors individually or in combination. The system can also be extended for features like speed control, obstacle avoidance, or predefined movement patterns.</p>
+    
+    <h3>3. Mobile Device as a Remote Controller</h3>
+    <p>Using VNC, the mobile device gains full access to the Raspberry Pi’s desktop environment, allowing the user to run scripts or execute commands directly. Meanwhile, HTTP control provides a lightweight, user-friendly alternative for simple movement commands.</p>
+    <p>To enhance usability, a mobile interface can include buttons or graphical controls that trigger HTTP requests, such as “move forward,” “turn left,” or “stop.” This makes robot navigation intuitive, even for non-technical users, while VNC remains available for advanced monitoring or troubleshooting.</p>
+    <p>The combination of VNC and HTTP command control ensures smooth, responsive operation of the robot. VNC provides full desktop access and flexibility, while HTTP commands allow scalable and mobile-friendly control. Using a dedicated port for HTTP communication also improves security and network management, enabling seamless integration of hardware and software.</p>
+
+  </section>
+
+  <!-- Conclusion -->
+  <section id="conclusion">
+    <h2>Conclusion</h2>
+    <p>The system proposed in this paper is an AI-powered smart agricultural solution for early detection of mango leaf diseases. It integrates deep learning algorithms with an autonomous ground robot and quadcopter drone into a unified cloud-based architecture. Both the drone and ground robot capture high-resolution images of the plant leaves, which are sent via Wi-Fi to a cloud platform for the analysis.</p>
+    <p>A publicly available dataset of mango leaf images was used as an example to train the model using Convolutional Neural Network (CNN) algorithm. The dataset underwent preprocessing, enhancement, and then splitting into training, validation, and testing sets. The CNN achieved an overall classification accuracy of 95%, demonstrating high precision and recall across five disease categories.</p>
+    <p>The cloud infrastructure is built on Google Cloud Platform, utilizing Cloud Functions for automated disease prediction, Firebase Cloud Storage for image storage, and Firestore for managing metadata and results. The user interface is a mobile application developed with Flutter, enabling real-time image upload, robot control, and result display. Users receive instant notifications through Firebase Cloud Messaging (FCM).</p>
+    <p>In addition to disease detection, the system supports real-time robot control via Flask-based APIs running on Raspberry Pi devices. This allows users to remotely manage robot movements through the mobile application.</p>
+    <p>Generally, the proposed system in this paper introduces a practical and innovative approach to precision agriculture by combining cloud computing, automation, and AI algorithms for intelligent crop monitoring and early plant disease detection.</p>
+  </section>
+
+  <!-- Team -->
+  <section id="team" class="team">
+
+  <h2>Team Work</h2>
+
+  <style>
+    #team {
+      width: 100%;
+      display: flex;
+      flex-direction: column; 
+      align-items: center;    
+      gap: 20px;              
+    }
+
+    #team img {
+      width: 100%;      
+      height: auto;     
+      border: none;     
+      border-radius: 0; 
+      display: block;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); 
+      gap: 10px; 
+      width: 100%;
+      max-width: 1200px;
+      text-align: center;
+    }
+
+    .team-grid .cell {
+      padding: 20px;
+      background-color: #f0f0f0; 
+      border-radius: 0;           
+    }
+  </style>
+
+  
+  <img src="https://i.postimg.cc/MTS02ypR/IMG-20250920-221617.jpg" alt="team image">
+
+  
+  <div class="team-grid">
+    <div class="cell">Salma Quoresh</div>
+    <div class="cell">Ziad Ahmed</div>
+    <div class="cell">Alaa Samir</div>
+    <div class="cell">Sara Salama</div>
+    <div class="cell">Taha Sabri</div>
+    <div class="cell">Sarah Hatem</div>
+    <div class="cell">Hamsa Osama</div>
+    <div class="cell">Mohamed Ali Issa</div>
+    <div class="cell">Kareem Ahmed</div>
+    <div class="cell">Verina Aiad</div>
+    <div class="cell">Ahmed Samir</div>
+    <div class="cell">Fares Mohamed</div>
+    <div class="cell">Mahmoud Mostafa</div>
+  </div>
+
+</section>
+
+
+
+
+  <footer>
+    <p>&copy; 2025 Graduation Project Portfolio</p>
+  </footer>
+</body>
+</html>
